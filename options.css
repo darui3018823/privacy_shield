@@ -76,7 +76,6 @@ body {
     font-family: var(--font-sans);
     font-size: 14px;
     line-height: 1.7;
-    font-feature-settings: "palt";
     -webkit-font-smoothing: antialiased;
 }
 
@@ -346,8 +345,8 @@ code,
 .section-title {
     font-size: clamp(1.75rem, 3vw, 2.5rem);
     font-weight: 700;
-    line-height: 1.1;
-    letter-spacing: -0.04em;
+    line-height: 1.25;
+    letter-spacing: 0.02em;
 }
 
 .section-description {
@@ -948,7 +947,6 @@ input:focus-visible+.domain-toggle-slider {
 .modal-title {
     font-size: 1.0625rem;
     font-weight: 700;
-    letter-spacing: -0.02em;
 }
 
 .modal-body {
