@@ -30,6 +30,7 @@ let selectedPatterns = new Set();
 const init = async () => {
   try {
     await loadRules();
+    applyTheme(generalSettings.theme);
     renderAll();
     setupNavigation();
     setupKeywordHandlers();
@@ -236,12 +237,10 @@ const resetToDefaults = async () => {
 
 /**
  * Apply theme to the page
- * @param {string} theme - 'dark' or 'light'
+ * @param {string} theme - 'system', 'dark' or 'light'
  */
 const applyTheme = (theme) => {
-  document.body.setAttribute('data-theme', theme);
-  // Implementation for theme switching logic via CSS variables would go here
-  // For now we just set the attribute
+  document.documentElement.setAttribute('data-theme', theme || 'system');
 };
 const setupImportExport = () => {
   const exportBtn = document.getElementById('exportBtn');
@@ -372,7 +371,7 @@ const renderKeywords = (filter = '') => {
         <span class="item-text blurred" id="keyword-text-${index}">${escapeHtml(keyword)}</span>
         <div class="item-actions">
             <button class="btn-icon case-sensitive-toggle ${isCaseSensitive ? 'active' : ''}" data-index="${index}" title="大文字/小文字を区別">
-                <span style="font-weight: bold; font-family: sans-serif;">Aa</span>
+                <span>Aa</span>
             </button>
             <label class="toggle-switch">
                 <input type="checkbox" class="keyword-toggle" data-index="${index}" ${isEnabled ? 'checked' : ''}>
@@ -1053,14 +1052,12 @@ const showToast = (message, type = 'success') => {
   toast.classList.remove('hidden');
 
   // Set icon and color based on type
+  toast.dataset.type = type;
   if (type === 'success') {
-    toast.style.background = 'linear-gradient(135deg, #10b981, #059669)';
     icon.innerHTML = '<path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>';
   } else if (type === 'error') {
-    toast.style.background = 'linear-gradient(135deg, #ef4444, #dc2626)';
     icon.innerHTML = '<circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/>';
   } else if (type === 'warning') {
-    toast.style.background = 'linear-gradient(135deg, #f59e0b, #d97706)';
     icon.innerHTML = '<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/>';
   }
 

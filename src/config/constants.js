@@ -72,6 +72,7 @@ export const STORAGE_KEYS = {
  * @constant {Object}
  */
 export const THEMES = {
+  SYSTEM: 'system',
   DARK: 'dark',
   LIGHT: 'light'
 };
@@ -81,7 +82,7 @@ export const THEMES = {
  * @constant {Object}
  */
 export const DEFAULT_GENERAL_SETTINGS = {
-  theme: THEMES.DARK,
+  theme: THEMES.SYSTEM,
   showBadge: true
 };
 

@@ -8,6 +8,7 @@ import { StorageManager } from '../utils/storage.js';
 import { Logger } from '../utils/logger.js';
 import { escapeHtml } from '../utils/helpers.js';
 import { getDomainDisplayName, isSupportedDomain } from '../config/config.js';
+import { STORAGE_KEYS, DEFAULT_GENERAL_SETTINGS } from '../config/constants.js';
 
 /**
  * Initialize popup UI
@@ -15,6 +16,8 @@ import { getDomainDisplayName, isSupportedDomain } from '../config/config.js';
 const init = async () => {
   try {
     const elements = getUIElements();
+    await applyTheme();
+    showVersion();
     const tab = await getCurrentTab();
 
     setupDomainInfo(elements, tab);
@@ -23,6 +26,29 @@ const init = async () => {
     setupStorageListener(elements);
   } catch (error) {
     Logger.error('Failed to initialize popup', error);
+  }
+};
+
+/**
+ * Apply the theme chosen on the options page
+ */
+const applyTheme = async () => {
+  try {
+    const stored = await StorageManager.get(STORAGE_KEYS.GENERAL_SETTINGS);
+    const settings = stored[STORAGE_KEYS.GENERAL_SETTINGS] || DEFAULT_GENERAL_SETTINGS;
+    document.documentElement.setAttribute('data-theme', settings.theme || DEFAULT_GENERAL_SETTINGS.theme);
+  } catch (error) {
+    Logger.warn('Failed to apply theme', error);
+  }
+};
+
+/**
+ * Show the extension version from the manifest
+ */
+const showVersion = () => {
+  const versionEl = document.getElementById('appVersion');
+  if (versionEl) {
+    versionEl.textContent = `v${chrome.runtime.getManifest().version}`;
   }
 };
 
@@ -67,6 +93,15 @@ const setupDomainInfo = (elements, tab) => {
     const url = new URL(tab.url);
     const tabDomain = url.hostname;
 
+    // Browser-internal pages (chrome://, chrome-extension://, about:, file:) have no meaningful hostname
+    if (!/^https?:$/.test(url.protocol)) {
+      elements.currentDomain.textContent = url.protocol === 'file:' ? 'ローカルファイル' : 'ブラウザ内ページ';
+      setupFavicon(null);
+      elements.domainStatus.classList.add('unsupported');
+      elements.domainStatus.querySelector('.domain-badge').textContent = '対象外';
+      return;
+    }
+
     // Set display name
     const displayName = getDomainDisplayName(tabDomain);
     elements.currentDomain.textContent = displayName;
@@ -96,10 +131,13 @@ const setupFavicon = (faviconUrl) => {
   const domainIconContainer = document.querySelector('.domain-icon');
 
   if (faviconUrl) {
-    domainIconContainer.innerHTML = `<img src="${faviconUrl}" alt="favicon">`;
+    const img = document.createElement('img');
+    img.src = faviconUrl;
+    img.alt = '';
+    domainIconContainer.replaceChildren(img);
   } else {
     domainIconContainer.innerHTML = `
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
         <circle cx="12" cy="12" r="10" />
         <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
       </svg>

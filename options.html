@@ -4,42 +4,21 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>設定 - Universal Privacy Shield</title>
+    <title>設定 — Universal Privacy Shield</title>
     <link rel="stylesheet" href="options.css">
 </head>
 
 <body>
-    <div class="min-h-screen">
+    <div class="app">
         <header class="header">
             <div class="header-content">
                 <div class="header-left">
-                    <div class="logo">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-                        </svg>
-                    </div>
-                    <div>
-                        <h1 class="header-title">Universal Privacy Shield</h1>
-                        <p class="header-subtitle">プライバシー設定</p>
-                    </div>
+                    <h1 class="header-title">Universal Privacy Shield</h1>
+                    <span class="header-subtitle">設定</span>
                 </div>
                 <div class="header-actions">
-                    <button id="exportBtn" class="btn btn-secondary" aria-label="設定をエクスポート">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                            <polyline points="7 10 12 15 17 10" />
-                            <line x1="12" y1="15" x2="12" y2="3" />
-                        </svg>
-                        エクスポート
-                    </button>
-                    <button id="importBtn" class="btn btn-secondary" aria-label="設定をインポート">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                            <polyline points="17 8 12 3 7 8" />
-                            <line x1="12" y1="3" x2="12" y2="15" />
-                        </svg>
-                        インポート
-                    </button>
+                    <button id="exportBtn" class="btn btn-secondary" aria-label="設定をエクスポート">エクスポート</button>
+                    <button id="importBtn" class="btn btn-secondary" aria-label="設定をインポート">インポート</button>
                     <input type="file" id="importFile" accept=".json" hidden aria-hidden="true">
                 </div>
             </div>
@@ -49,76 +28,46 @@
             <nav class="sidebar" role="tablist" aria-label="設定セクション">
                 <button class="nav-item active" data-section="keywords" role="tab" aria-selected="true"
                     aria-controls="keywords-section">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                        <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z" />
-                        <line x1="7" y1="7" x2="7.01" y2="7" />
-                    </svg>
-                    キーワード
+                    <span class="nav-index">01</span>キーワード
                 </button>
                 <button class="nav-item" data-section="patterns" role="tab" aria-selected="false"
                     aria-controls="patterns-section">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                        <polyline points="16 18 22 12 16 6" />
-                        <polyline points="8 6 2 12 8 18" />
-                    </svg>
-                    正規表現
+                    <span class="nav-index">02</span>正規表現
                 </button>
                 <button class="nav-item" data-section="domains" role="tab" aria-selected="false"
                     aria-controls="domains-section">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                        <circle cx="12" cy="12" r="10" />
-                        <path
-                            d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
-                    </svg>
-                    ドメイン設定
+                    <span class="nav-index">03</span>ドメイン
                 </button>
                 <button class="nav-item" data-section="statistics" role="tab" aria-selected="false"
                     aria-controls="statistics-section">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                        <rect x="2" y="3" width="20" height="14" rx="2" ry="2" />
-                        <line x1="8" y1="21" x2="16" y2="21" />
-                        <line x1="12" y1="17" x2="12" y2="21" />
-                    </svg>
-                    統計情報
+                    <span class="nav-index">04</span>統計
                 </button>
                 <button class="nav-item" data-section="settings" role="tab" aria-selected="false"
                     aria-controls="settings-section">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                        <circle cx="12" cy="12" r="3"></circle>
-                        <path
-                            d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z">
-                        </path>
-                    </svg>
-                    一般設定
+                    <span class="nav-index">05</span>一般
                 </button>
             </nav>
 
             <div class="content-area">
-                <section id="keywords-section" class="section active" role="tabpanel" aria-labelledby="keywords-tab">
+                <section id="keywords-section" class="section active" role="tabpanel">
                     <div class="section-header">
+                        <span class="section-eyebrow">01 — Keywords</span>
                         <h2 class="section-title">隠蔽キーワード</h2>
-                        <p class="section-description">ページ上でこれらのキーワードを含むテキストを自動的に隠蔽します</p>
+                        <p class="section-description">ページ上でこれらのキーワードを含むテキストを自動的に隠蔽します。</p>
                     </div>
 
                     <div class="input-group">
-                        <input type="text" id="keywordInput" class="text-input" placeholder="キーワードを入力..."
+                        <input type="text" id="keywordInput" class="text-input" placeholder="キーワードを入力"
                             aria-label="新しいキーワード">
-                        <button id="addKeywordBtn" class="btn btn-primary" aria-label="キーワードを追加">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                                aria-hidden="true">
-                                <line x1="12" y1="5" x2="12" y2="19" />
-                                <line x1="5" y1="12" x2="19" y2="12" />
-                            </svg>
-                            追加
-                        </button>
+                        <button id="addKeywordBtn" class="btn btn-primary" aria-label="キーワードを追加">追加</button>
                     </div>
 
                     <div class="search-bar">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                            <circle cx="11" cy="11" r="8"></circle>
-                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                            <circle cx="11" cy="11" r="7"></circle>
+                            <line x1="20" y1="20" x2="16" y2="16"></line>
                         </svg>
-                        <input type="text" id="keywordSearch" class="search-input" placeholder="キーワードを検索..."
+                        <input type="text" id="keywordSearch" class="search-input" placeholder="絞り込み"
                             aria-label="キーワードを検索">
                     </div>
 
@@ -129,49 +78,34 @@
 
                     <div class="items-list" id="keywordsList" role="list">
                         <div class="empty-state">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <circle cx="11" cy="11" r="8" />
-                                <path d="m21 21-4.35-4.35" />
-                            </svg>
                             <p>キーワードが登録されていません</p>
                             <span>上のフォームからキーワードを追加してください</span>
                         </div>
                     </div>
                 </section>
 
-                <section id="patterns-section" class="section">
+                <section id="patterns-section" class="section" role="tabpanel">
                     <div class="section-header">
+                        <span class="section-eyebrow">02 — Patterns</span>
                         <h2 class="section-title">正規表現パターン</h2>
-                        <p class="section-description">高度なパターンマッチングで隠蔽対象を指定します</p>
+                        <p class="section-description">パターンマッチングで隠蔽対象を指定します。</p>
                     </div>
 
-                    <div class="info-card">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <circle cx="12" cy="12" r="10" />
-                            <path d="M12 16v-4" />
-                            <path d="M12 8h.01" />
-                        </svg>
-                        <div>
-                            <strong>例</strong>
-                            <p><code>〒\d{3}-\d{4}</code> - 郵便番号にマッチ</p>
-                            <p><code>\d{3}-\d{4}-\d{4}</code> - 電話番号にマッチ</p>
-                        </div>
-                    </div>
+                    <dl class="info-card">
+                        <dt>例</dt>
+                        <dd><code>〒\d{3}-\d{4}</code><span>郵便番号</span></dd>
+                        <dd><code>\d{3}-\d{4}-\d{4}</code><span>電話番号</span></dd>
+                    </dl>
 
                     <div class="input-group">
-                        <input type="text" id="patternInput" class="text-input" placeholder="正規表現を入力...">
-                        <button id="addPatternBtn" class="btn btn-primary">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <line x1="12" y1="5" x2="12" y2="19" />
-                                <line x1="5" y1="12" x2="19" y2="12" />
-                            </svg>
-                            追加
-                        </button>
+                        <input type="text" id="patternInput" class="text-input mono" placeholder="正規表現を入力"
+                            aria-label="新しい正規表現">
+                        <button id="addPatternBtn" class="btn btn-primary">追加</button>
                     </div>
 
                     <div class="test-area">
-                        <label class="test-label">パターンテスト</label>
-                        <textarea id="testText" class="text-input textarea" placeholder="テストしたいテキストを入力..."></textarea>
+                        <label class="test-label" for="testText">パターンテスト</label>
+                        <textarea id="testText" class="text-input textarea" placeholder="テストしたいテキストを入力"></textarea>
                         <div id="testResult" class="test-result hidden">
                             <span class="test-icon">✓</span>
                             <span class="test-message">マッチしました</span>
@@ -179,119 +113,88 @@
                     </div>
 
                     <div class="search-bar">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <circle cx="11" cy="11" r="8"></circle>
-                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                            <circle cx="11" cy="11" r="7"></circle>
+                            <line x1="20" y1="20" x2="16" y2="16"></line>
                         </svg>
-                        <input type="text" id="patternSearch" class="search-input" placeholder="正規表現を検索...">
+                        <input type="text" id="patternSearch" class="search-input" placeholder="絞り込み"
+                            aria-label="正規表現を検索">
                     </div>
 
                     <div class="items-list" id="patternsList">
                         <div class="empty-state">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <polyline points="16 18 22 12 16 6" />
-                                <polyline points="8 6 2 12 8 18" />
-                            </svg>
                             <p>正規表現が登録されていません</p>
                             <span>上のフォームから正規表現を追加してください</span>
                         </div>
                     </div>
                 </section>
 
-                <section id="domains-section" class="section">
+                <section id="domains-section" class="section" role="tabpanel">
                     <div class="section-header">
+                        <span class="section-eyebrow">03 — Domains</span>
                         <h2 class="section-title">ドメイン設定</h2>
-                        <p class="section-description">対応サイトごとの設定を管理します</p>
+                        <p class="section-description">対応サイトごとの有効・無効と隠蔽セレクタ。</p>
                     </div>
 
                     <div class="search-bar">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <circle cx="11" cy="11" r="8"></circle>
-                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                            <circle cx="11" cy="11" r="7"></circle>
+                            <line x1="20" y1="20" x2="16" y2="16"></line>
                         </svg>
-                        <input type="text" id="domainSearch" class="search-input" placeholder="ドメインを検索...">
+                        <input type="text" id="domainSearch" class="search-input" placeholder="絞り込み"
+                            aria-label="ドメインを検索">
                     </div>
 
-                    <div class="domain-cards" id="domainCards">
-                    </div>
+                    <div class="domain-cards" id="domainCards"></div>
                 </section>
 
-                <section id="statistics-section" class="section">
+                <section id="statistics-section" class="section" role="tabpanel">
                     <div class="section-header">
-                        <h2 class="section-title">統計情報</h2>
-                        <p class="section-description">隠蔽された情報の統計</p>
+                        <span class="section-eyebrow">04 — Statistics</span>
+                        <h2 class="section-title">統計</h2>
+                        <p class="section-description">これまでに隠蔽した件数。</p>
                     </div>
 
                     <div class="stats-grid">
                         <div class="stat-card">
-                            <div class="stat-icon">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-                                </svg>
-                            </div>
-                            <div class="stat-content">
-                                <div class="stat-value" id="totalBlockedCount">0</div>
-                                <div class="stat-label">総隠蔽数</div>
-                            </div>
+                            <div class="stat-value" id="totalBlockedCount">0</div>
+                            <div class="stat-label">総隠蔽数</div>
                         </div>
                         <div class="stat-card">
-                            <div class="stat-icon">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                    <path
-                                        d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z">
-                                    </path>
-                                    <line x1="7" y1="7" x2="7.01" y2="7"></line>
-                                </svg>
-                            </div>
-                            <div class="stat-content">
-                                <div class="stat-value" id="keywordBlockedCount">0</div>
-                                <div class="stat-label">キーワード隠蔽数</div>
-                            </div>
+                            <div class="stat-value" id="keywordBlockedCount">0</div>
+                            <div class="stat-label">キーワード</div>
                         </div>
                         <div class="stat-card">
-                            <div class="stat-icon">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                    <polyline points="16 18 22 12 16 6"></polyline>
-                                    <polyline points="8 6 2 12 8 18"></polyline>
-                                </svg>
-                            </div>
-                            <div class="stat-content">
-                                <div class="stat-value" id="patternBlockedCount">0</div>
-                                <div class="stat-label">パターン隠蔽数</div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="chart-container">
-                        <!-- Placeholder for future chart implementation -->
-                        <div class="empty-state">
-                            <p>詳細な統計グラフは現在準備中です</p>
+                            <div class="stat-value" id="patternBlockedCount">0</div>
+                            <div class="stat-label">正規表現</div>
                         </div>
                     </div>
                 </section>
 
-                <section id="settings-section" class="section">
+                <section id="settings-section" class="section" role="tabpanel">
                     <div class="section-header">
+                        <span class="section-eyebrow">05 — General</span>
                         <h2 class="section-title">一般設定</h2>
-                        <p class="section-description">拡張機能全体の動作設定</p>
+                        <p class="section-description">拡張機能全体の動作。</p>
                     </div>
 
                     <div class="settings-group">
                         <div class="setting-item">
                             <div class="setting-info">
-                                <label class="setting-label">テーマ設定</label>
-                                <p class="setting-description">アプリケーションの外観モードを選択します</p>
+                                <label class="setting-label" for="themeSelect">テーマ</label>
+                                <p class="setting-description">設定画面とポップアップの外観</p>
                             </div>
                             <select id="themeSelect" class="text-input select-input">
-                                <option value="dark">ダークモード</option>
-                                <option value="light">ライトモード</option>
+                                <option value="system">システムに合わせる</option>
+                                <option value="dark">ダーク</option>
+                                <option value="light">ライト</option>
                             </select>
                         </div>
 
                         <div class="setting-item">
                             <div class="setting-info">
-                                <label class="setting-label">バッジ表示</label>
-                                <p class="setting-description">アイコン上にブロック数を表示します</p>
+                                <label class="setting-label" for="showBadgeToggle">バッジ表示</label>
+                                <p class="setting-description">ツールバーアイコンに隠蔽数を表示します</p>
                             </div>
                             <label class="toggle-switch">
                                 <input type="checkbox" id="showBadgeToggle" checked>
@@ -301,22 +204,22 @@
 
                         <div class="setting-item">
                             <div class="setting-info">
-                                <label class="setting-label text-danger">設定のリセット</label>
-                                <p class="setting-description">すべての設定を初期状態に戻します（この操作は取り消せません）</p>
+                                <span class="setting-label text-danger">設定のリセット</span>
+                                <p class="setting-description">すべての設定を初期状態に戻します。この操作は取り消せません。</p>
                             </div>
                             <button id="resetSettingsBtn" class="btn btn-danger btn-sm">リセット</button>
                         </div>
                     </div>
 
                     <div class="settings-footer">
-                        <p class="version-info">Privacy Shield v<span id="appVersion">1.0.0</span></p>
+                        <p class="version-info">Universal Privacy Shield v<span id="appVersion">—</span></p>
                     </div>
                 </section>
             </div>
         </main>
 
-        <div id="toast" class="toast hidden">
-            <svg class="toast-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <div id="toast" class="toast hidden" role="status" aria-live="polite">
+            <svg class="toast-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
                 <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
                 <polyline points="22 4 12 14.01 9 11.01" />
             </svg>
@@ -324,16 +227,16 @@
         </div>
 
         <div id="confirmationModal" class="modal-backdrop hidden">
-            <div class="modal">
+            <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
                 <div class="modal-header">
-                    <h3 class="modal-title">削除の確認</h3>
+                    <h3 class="modal-title" id="modalTitle">確認</h3>
                 </div>
                 <div class="modal-body">
                     <p id="modalMessage">この項目を削除してもよろしいですか？この操作は取り消せません。</p>
                 </div>
                 <div class="modal-footer">
                     <button id="modalCancelBtn" class="btn btn-secondary">キャンセル</button>
-                    <button id="modalConfirmBtn" class="btn btn-danger">削除する</button>
+                    <button id="modalConfirmBtn" class="btn btn-danger">実行する</button>
                 </div>
             </div>
         </div>
