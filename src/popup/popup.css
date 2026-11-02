@@ -98,7 +98,8 @@ input:focus-visible+.toggle-slider {
     align-items: center;
     justify-content: space-between;
     gap: 12px;
-    padding: 14px 16px 6px;
+    padding: 14px 16px 12px;
+    border-bottom: 1px solid var(--line);
 }
 
 .header-text {
