@@ -145,12 +145,6 @@ code,
     white-space: nowrap;
 }
 
-.header-subtitle {
-    font-family: var(--font-serif);
-    font-style: italic;
-    font-size: 0.8125rem;
-    color: var(--muted);
-}
 
 .header-actions {
     display: flex;
@@ -348,14 +342,6 @@ code,
     border-bottom: 1px solid var(--line);
 }
 
-.section-eyebrow {
-    display: block;
-    margin-bottom: 0.75rem;
-    font-family: var(--font-serif);
-    font-style: italic;
-    font-size: 0.8125rem;
-    color: var(--muted);
-}
 
 .section-title {
     font-size: clamp(1.75rem, 3vw, 2.5rem);
@@ -1007,10 +993,6 @@ input:focus-visible+.domain-toggle-slider {
 
     .content-area {
         padding-top: 1.75rem;
-    }
-
-    .header-subtitle {
-        display: none;
     }
 
     .stats-grid {
