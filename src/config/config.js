@@ -56,7 +56,8 @@ export const SUPPORTED_DOMAINS = {
     matches: ['x.com', 'twitter.com'],
     enabled: true,
     selectors: [],
-    stripParams: ['s', 't', 'ref_src', 'ref_url']
+    // a: share tracking ID added in 2026 (e.g. /status/123?a=06Os6Mx...)
+    stripParams: ['s', 't', 'a', 'ref_src', 'ref_url']
   }
 };
 
