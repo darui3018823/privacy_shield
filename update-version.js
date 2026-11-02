@@ -8,11 +8,6 @@ const path = require('path');
 const packagePath = path.join(__dirname, 'package.json');
 const manifestPath = path.join(__dirname, 'manifest.json');
 
-const htmlVersionTargets = [
-  path.join(__dirname, 'popup.html'),
-  path.join(__dirname, 'src', 'popup', 'popup.html'),
-];
-
 const packageJson = JSON.parse(fs.readFileSync(packagePath, 'utf8'));
 
 const currentVersion = packageJson.version;
@@ -52,21 +47,6 @@ try {
   console.error('⚠️  Failed to update manifest.json:', error);
 }
 
-htmlVersionTargets.forEach((targetPath) => {
-  try {
-    const html = fs.readFileSync(targetPath, 'utf8');
-    const updatedHtml = html.replace(/(<span class="version">)v?\d+\.\d+\.\d+(<\/span>)/, `$1v${newVersion}$2`);
-
-    if (updatedHtml === html) {
-      console.warn(`ℹ️  No version string found in ${path.relative(__dirname, targetPath)}`);
-      return;
-    }
-
-    fs.writeFileSync(targetPath, updatedHtml);
-    console.log(`📝 Updated ${path.relative(__dirname, targetPath)}`);
-  } catch (error) {
-    console.error(`⚠️  Failed to update ${path.relative(__dirname, targetPath)}:`, error);
-  }
-});
+// popup / options read the version from chrome.runtime.getManifest(), so no HTML needs updating.
 
 console.log(`✅ Version updated: ${currentVersion} → ${newVersion}`);
