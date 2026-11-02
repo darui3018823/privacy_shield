@@ -48,7 +48,8 @@ jobs:
             options.css \
             manifest.json \
             rules.json \
-            icons/
+            icons/ \
+            fonts/
 
       - name: Generate Release Notes
         id: release_notes

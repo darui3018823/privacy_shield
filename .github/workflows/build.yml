@@ -54,3 +54,4 @@ jobs:
             options.js
             options.html
             options.css
+            fonts/

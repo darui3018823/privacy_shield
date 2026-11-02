@@ -19,6 +19,7 @@ dist/
 /options.js  
 /popup.js  
 /content.css
+/fonts/
 
 # IDE
 .vscode/settings.json
