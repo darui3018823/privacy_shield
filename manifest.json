@@ -3,6 +3,7 @@
   "name": "Universal Privacy Shield",
   "version": "3.2.3",
   "description": "プライバシー情報を自動的に隠蔽する汎用プライバシー保護ツール",
+  "minimum_chrome_version": "111",
   "permissions": [
     "storage",
     "activeTab"

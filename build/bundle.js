@@ -28,7 +28,7 @@ try {
     outdir: buildDir,
     minify: false, // Keep readable for review, or set to true for production
     sourcemap: false,
-    target: ['chrome96'], // Target modern Chrome
+    target: ['chrome111'], // Keep in sync with manifest minimum_chrome_version (MAIN-world content scripts need 111+)
     format: 'iife' // Immediately Invoked Function Expression for direct browser execution
   });
   console.log(`✓ Bundled JS files: ${Object.keys(entryPoints).join(', ')}`);
