@@ -20,6 +20,8 @@ dist/
 /popup.js  
 /content.css
 /fonts/
+/share.js
+/share-main.js
 
 # IDE
 .vscode/settings.json

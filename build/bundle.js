@@ -15,6 +15,8 @@ console.log('🔨 Building Privacy Shield extension...');
 const entryPoints = {
   background: 'src/background/background.js',
   content: 'src/content/content.js',
+  share: 'src/content/share.js',
+  'share-main': 'src/content/share-main.js',
   popup: 'src/popup/popup.js',
   options: 'src/options/options.js'
 };

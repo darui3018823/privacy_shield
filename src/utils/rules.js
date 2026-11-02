@@ -3,7 +3,7 @@
  * @module rules
  */
 
-import { SUPPORTED_DOMAINS } from '../config/config.js';
+import { SUPPORTED_DOMAINS, hostMatches } from '../config/config.js';
 import { Logger } from './logger.js';
 import { StorageManager } from './storage.js';
 
@@ -26,7 +26,7 @@ export class RulesManager {
       const storedRules = await StorageManager.getDomainRules();
       if (storedRules) {
         for (const [key, domain] of Object.entries(storedRules)) {
-          if (domain.matches && domain.matches.some(m => hostname.includes(m))) {
+          if (domain.matches && domain.matches.some(m => hostMatches(hostname, m))) {
             activeDomain = { ...domain }; // Clone to avoid mutation issues
             domainKey = key;
             break;
@@ -44,7 +44,7 @@ export class RulesManager {
           defaultDomain = defaults[domainKey];
         } else if (!activeDomain) {
           for (const [key, domain] of Object.entries(defaults)) {
-            if (domain.matches && domain.matches.some(m => hostname.includes(m))) {
+            if (domain.matches && domain.matches.some(m => hostMatches(hostname, m))) {
               activeDomain = domain;
               defaultDomain = domain;
               break;
@@ -57,7 +57,7 @@ export class RulesManager {
           defaultDomain = SUPPORTED_DOMAINS[domainKey];
         } else if (!activeDomain) {
           for (const [key, domain] of Object.entries(SUPPORTED_DOMAINS)) {
-            if (domain.matches && domain.matches.some(m => hostname.includes(m))) {
+            if (domain.matches && domain.matches.some(m => hostMatches(hostname, m))) {
               activeDomain = domain;
               defaultDomain = domain;
               break;

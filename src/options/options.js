@@ -15,6 +15,7 @@ import {
 } from '../utils/helpers.js';
 import { STORAGE_KEYS, DEFAULT_GENERAL_SETTINGS, DEFAULT_USER_RULES } from '../config/constants.js';
 import { SUPPORTED_DOMAINS } from '../config/config.js';
+import { mergeDomainRules } from '../utils/share-rules.js';
 import { CONFIG_VERSION } from '../config/constants.js';
 
 // State variables
@@ -58,7 +59,7 @@ const init = async () => {
 const loadRules = async () => {
   try {
     userRules = await StorageManager.getUserRules();
-    domainRules = (await StorageManager.getDomainRules()) || SUPPORTED_DOMAINS;
+    domainRules = mergeDomainRules(await StorageManager.getDomainRules());
 
     // Load general settings
     const storedSettings = await StorageManager.get(STORAGE_KEYS.GENERAL_SETTINGS);
@@ -690,7 +691,7 @@ const renderDomains = (filter = '') => {
             </div>
             <div>
               <div class="domain-card-name">${escapeHtml(domain.name)}</div>
-              <div class="domain-card-url">${domain.matches.join(', ')}</div>
+              <div class="domain-card-url">${escapeHtml(domain.matches.join(', '))}</div>
             </div>
           </div>
           <label class="domain-toggle">
@@ -698,6 +699,14 @@ const renderDomains = (filter = '') => {
             <span class="domain-toggle-slider"></span>
           </label>
         </div>
+        ${domain.stripParams && domain.stripParams.length > 0 ? `
+          <div class="domain-card-selectors">
+            <div class="domain-card-selectors-title">共有リンクから除去するパラメータ</div>
+            <div class="selector-tags">
+              ${domain.stripParams.map(p => `<span class="selector-tag">${escapeHtml(p)}</span>`).join('')}
+            </div>
+          </div>
+        ` : ''}
         ${domain.selectors && domain.selectors.length > 0 ? `
           <div class="domain-card-selectors">
             <div class="domain-card-selectors-title">隠蔽セレクタ</div>
@@ -824,7 +833,7 @@ const setupStorageListeners = () => {
     if (changes.domainRules) {
       const newDomainRules = changes.domainRules.newValue;
       if (JSON.stringify(domainRules) !== JSON.stringify(newDomainRules)) {
-        domainRules = newDomainRules || SUPPORTED_DOMAINS;
+        domainRules = mergeDomainRules(newDomainRules);
         renderDomains(document.getElementById('domainSearch').value);
       }
     }

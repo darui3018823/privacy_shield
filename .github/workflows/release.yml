@@ -40,6 +40,8 @@ jobs:
             background.js \
             content.js \
             content.css \
+            share.js \
+            share-main.js \
             popup.js \
             popup.html \
             popup.css \

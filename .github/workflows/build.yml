@@ -39,6 +39,8 @@ jobs:
           test -f content.js && echo "✓ content.js"
           test -f popup.js && echo "✓ popup.js"
           test -f options.js && echo "✓ options.js"
+          test -f share.js && echo "✓ share.js"
+          test -f share-main.js && echo "✓ share-main.js"
 
       - name: Upload build artifacts
         uses: actions/upload-artifact@v7
@@ -54,4 +56,6 @@ jobs:
             options.js
             options.html
             options.css
+            share.js
+            share-main.js
             fonts/

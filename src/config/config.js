@@ -35,6 +35,28 @@ export const SUPPORTED_DOMAINS = {
     matches: ['ogs.google.com'],
     enabled: true,
     selectors: ['.VoqD8', '.eYSAde']
+  },
+  youtube: {
+    name: 'YouTube',
+    matches: ['youtube.com', 'youtu.be'],
+    enabled: true,
+    selectors: [],
+    // si: share tracking ID, pp: search/recommendation context, feature: share source
+    stripParams: ['si', 'pp', 'feature']
+  },
+  instagram: {
+    name: 'Instagram',
+    matches: ['instagram.com'],
+    enabled: true,
+    selectors: [],
+    stripParams: ['igsh', 'igshid', 'utm_*']
+  },
+  twitter: {
+    name: 'X (Twitter)',
+    matches: ['x.com', 'twitter.com'],
+    enabled: true,
+    selectors: [],
+    stripParams: ['s', 't', 'ref_src', 'ref_url']
   }
 };
 
@@ -44,11 +66,27 @@ export const SUPPORTED_DOMAINS = {
  */
 export const DOMAIN_DISPLAY_NAMES = {
   'gemini.google.com': 'Google Gemini',
+  'ogs.google.com': 'Google Account Widget',
   'google.com': 'Google Search',
   'google.co.jp': 'Google Search',
   'amazon.co.jp': 'Amazon.co.jp',
-  'ogs.google.com': 'Google Account Widget'
+  'youtube.com': 'YouTube',
+  'youtu.be': 'YouTube',
+  'instagram.com': 'Instagram',
+  'x.com': 'X (Twitter)',
+  'twitter.com': 'X (Twitter)'
 };
+
+/**
+ * Check whether a hostname is the given domain or one of its subdomains.
+ * (Plain substring matching would make "x.com" match "netflix.com".)
+ * @param {string} hostname - Hostname to test
+ * @param {string} domain - Domain pattern such as "x.com" or "www.google.com"
+ * @returns {boolean}
+ */
+export function hostMatches(hostname, domain) {
+  return hostname === domain || hostname.endsWith(`.${domain}`);
+}
 
 /**
  * List of supported domain patterns for quick checks
@@ -63,7 +101,7 @@ export const SUPPORTED_DOMAIN_PATTERNS = Object.values(SUPPORTED_DOMAINS).flatMa
  */
 export function getDomainDisplayName(domain) {
   for (const [key, value] of Object.entries(DOMAIN_DISPLAY_NAMES)) {
-    if (domain.includes(key)) {
+    if (hostMatches(domain, key)) {
       return value;
     }
   }
@@ -76,5 +114,5 @@ export function getDomainDisplayName(domain) {
  * @returns {boolean} True if the domain is supported
  */
 export function isSupportedDomain(domain) {
-  return SUPPORTED_DOMAIN_PATTERNS.some(pattern => domain.includes(pattern));
+  return SUPPORTED_DOMAIN_PATTERNS.some(pattern => hostMatches(domain, pattern));
 }
