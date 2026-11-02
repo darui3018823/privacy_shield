@@ -89,16 +89,32 @@ const getCurrentTab = async () => {
  * @param {Object} tab - Current tab
  */
 const setupDomainInfo = (elements, tab) => {
+  const showNotApplicable = (label) => {
+    elements.currentDomain.textContent = label;
+    setupFavicon(null);
+    elements.domainStatus.classList.add('unsupported');
+    elements.domainStatus.querySelector('.domain-badge').textContent = '対象外';
+  };
+
+  // tab.url is empty when the extension cannot see the page URL
+  // (new tab page, Chrome Web Store, tabs still loading, etc.)
+  let url = null;
   try {
-    const url = new URL(tab.url);
+    url = new URL(tab?.url || tab?.pendingUrl || '');
+  } catch {
+    // no usable URL
+  }
+  if (!url) {
+    showNotApplicable('ブラウザ内ページ');
+    return;
+  }
+
+  try {
     const tabDomain = url.hostname;
 
     // Browser-internal pages (chrome://, chrome-extension://, about:, file:) have no meaningful hostname
     if (!/^https?:$/.test(url.protocol)) {
-      elements.currentDomain.textContent = url.protocol === 'file:' ? 'ローカルファイル' : 'ブラウザ内ページ';
-      setupFavicon(null);
-      elements.domainStatus.classList.add('unsupported');
-      elements.domainStatus.querySelector('.domain-badge').textContent = '対象外';
+      showNotApplicable(url.protocol === 'file:' ? 'ローカルファイル' : 'ブラウザ内ページ');
       return;
     }
 
