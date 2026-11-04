@@ -106,7 +106,7 @@ export const initFxTwitterCopy = (isEnabled) => {
     const setHover = (on) => {
       if (!on) return item.style.removeProperty('background-color');
       // Computed lazily: the clone has no computed style until it is in the DOM
-      const hoverBg = `color-mix(in srgb, ${getComputedStyle(label).color} 7%, transparent)`;
+      const hoverBg = `color-mix(in srgb, ${getComputedStyle(label).color} 3.5%, transparent)`;
       item.style.setProperty('background-color', hoverBg, 'important');
     };
     item.addEventListener('mouseenter', () => setHover(true));
