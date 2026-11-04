@@ -12,6 +12,8 @@ import { StorageManager } from '../utils/storage.js';
 import { Logger } from '../utils/logger.js';
 import { cleanShareText } from '../utils/share-cleaner.js';
 import { getShareRules } from '../utils/share-rules.js';
+import { hostMatches } from '../config/config.js';
+import { initFxTwitterCopy } from './x-fxtwitter.js';
 
 (() => {
   'use strict';
@@ -83,6 +85,11 @@ import { getShareRules } from '../utils/share-rules.js';
       loadRules();
     }
   });
+
+  // X: add "copy via FxTwitter" to the share menu while X's share rule is active
+  if (window === window.top && ['x.com', 'twitter.com'].some(d => hostMatches(location.hostname, d))) {
+    initFxTwitterCopy(() => rules.some(r => r.matches.includes('x.com')));
+  }
 
   loadRules();
 })();
