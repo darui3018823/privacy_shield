@@ -100,6 +100,21 @@ export const initFxTwitterCopy = (isEnabled) => {
     const ja = (document.documentElement.lang || navigator.language).startsWith('ja');
     setLabel(item, ja ? 'FxTwitter経由でリンクをコピー' : 'Copy link via FxTwitter');
 
+    // X applies the hover background from React state, which a clone does not
+    // get; tint with the label color the way X's own highlight looks.
+    const label = [...item.querySelectorAll('*')].find(el => el.childElementCount === 0 && el.textContent.trim()) || item;
+    const setHover = (on) => {
+      if (!on) return item.style.removeProperty('background-color');
+      // Computed lazily: the clone has no computed style until it is in the DOM
+      const hoverBg = `color-mix(in srgb, ${getComputedStyle(label).color} 7%, transparent)`;
+      item.style.setProperty('background-color', hoverBg, 'important');
+    };
+    item.addEventListener('mouseenter', () => setHover(true));
+    item.addEventListener('mouseleave', () => setHover(false));
+    item.addEventListener('focus', () => setHover(true));
+    item.addEventListener('blur', () => setHover(false));
+    setHover(false);
+
     item.addEventListener('click', async (e) => {
       e.preventDefault();
       e.stopPropagation();
