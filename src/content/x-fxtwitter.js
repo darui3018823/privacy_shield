@@ -78,10 +78,17 @@ export const initFxTwitterCopy = (isEnabled) => {
   }, true);
 
   const decorate = (menu) => {
-    if (menu.querySelector(`[${ITEM_ATTR}]`)) return;
-    const copyItem = [...menu.querySelectorAll('[role="menuitem"]')]
+    const copyItem = [...menu.querySelectorAll(`[role="menuitem"]:not([${ITEM_ATTR}])`)]
       .find(el => COPY_LINK_LABEL.test(el.textContent.trim()));
     if (!copyItem) return;
+
+    // React may insert items (e.g. "Send via chat") after ours renders, landing
+    // them between our item and "Copy link"; move ours back next to it.
+    const existing = menu.querySelector(`[${ITEM_ATTR}]`);
+    if (existing) {
+      if (existing.nextElementSibling !== copyItem) copyItem.before(existing);
+      return;
+    }
 
     const path = statusPathOf(lastArticle) || toStatusPath(location.pathname);
     if (!path) return;
